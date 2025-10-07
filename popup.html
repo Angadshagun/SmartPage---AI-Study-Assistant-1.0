@@ -1,17 +1,50 @@
-<!DOCTYPE html>
+<!-- File: popup.html -->
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8" />
   <title>SmartPage</title>
-  <link rel="stylesheet" href="styles/popup.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles/tailwind.css" />
+  <style>
+    body { width: 400px; }
+  </style>
 </head>
-<body>
-  <h2>SmartPage AI Assistant</h2>
-  <textarea id="inputText" placeholder="Paste or select text..."></textarea>
-  <button id="summarizeBtn">Summarize</button>
-  <button id="explainBtn">Explain</button>
-  <button id="quizBtn">Quiz Me</button>
-  <div id="output"></div>
+<body class="bg-slate-50 text-slate-900">
+  <div class="p-4 space-y-3">
+    <header class="flex items-center justify-between">
+      <h1 class="text-lg font-semibold">SmartPage</h1>
+      <span class="text-xs text-slate-500">AI Study Assistant</span>
+    </header>
+
+    <section class="space-y-2">
+      <div class="flex items-center justify-between">
+        <label for="inputText" class="text-sm text-slate-600">Selected or paste text</label>
+        <button id="btnUseClipboard" type="button" class="text-xs text-blue-600 hover:underline">Use clipboard</button>
+      </div>
+      <textarea id="inputText" rows="6"
+        class="w-full p-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+        placeholder="Select text on the page or paste here..."></textarea>
+    </section>
+
+    <!-- In popup.html, replace the entire buttons section with this -->
+<section class="flex flex-nowrap items-center gap-2">
+  <button id="btnSummarize" class="px-3 py-2 rounded-md text-sm font-medium bg-blue-600 text-white hover:bg-blue-700">Summarize</button>
+  <button id="btnExplain" class="px-3 py-2 rounded-md text-sm font-medium bg-slate-200 text-slate-800 hover:bg-slate-300">Explain</button>
+  <button id="btnQuiz" class="px-3 py-2 rounded-md text-sm font-medium bg-amber-600 text-white hover:bg-amber-700">Quiz</button>
+  <button id="btnSave" class="px-3 py-2 rounded-md text-sm font-medium bg-emerald-600 text-white hover:bg-emerald-700">Save</button>
+  <button id="btnLoad" class="px-3 py-2 rounded-md text-sm font-medium bg-slate-800 text-white hover:bg-black mr-2">Load</button>
+</section>
+
+    <section id="status" class="text-xs text-slate-500">
+      Tip: open the popup after selecting text to auto‑prefill.
+    </section>
+
+    <section id="output" class="bg-white border border-slate-200 rounded-lg p-3 max-h-72 overflow-auto text-sm">
+      <p class="text-slate-400">Output will appear here.</p>
+    </section>
+  </div>
+
   <script src="popup.js"></script>
 </body>
 </html>

@@ -1,20 +1,22 @@
 {
   "manifest_version": 3,
-  "name": "SmartPage - AI Study Assistant",
-  "version": "1.0",
-  "description": "Summarize, explain, and quiz any webpage content using Chrome's AI.",
-  "permissions": ["activeTab", "scripting"],
+  "name": "SmartPage - AI Study Assistant 1.0",
+  "version": "1.0.0",
+  "description": "Select text on any page and get AI-powered Summaries, Explanations, and 5-question Quizzes. Save & Load results.",
   "action": {
-    "default_popup": "popup.html",
-    "default_icon": "assets/icon48.png"
+    "default_title": "SmartPage",
+    "default_popup": "popup.html"
+  },
+  "permissions": ["storage", "tabs", "activeTab", "clipboardRead"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
   },
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
-      "js": ["content.js"]
+      "js": ["content.js"],
+      "run_at": "document_idle"
     }
-  ],
-  "background": {
-    "service_worker": "background.js"
-  }
+  ]
 }
