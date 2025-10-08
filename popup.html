@@ -7,16 +7,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="stylesheet" href="styles/tailwind.css" />
   <style>
-    body { width: 400px; }
+    /* Adjust width here if you want (default 440px for cleaner layout) */
+    body { width: 440px; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900">
   <div class="p-4 space-y-3">
     <header class="flex items-center justify-between">
       <h1 class="text-lg font-semibold">SmartPage</h1>
-      <span class="text-xs text-slate-500">AI Study Assistant</span>
+      <div class="flex items-center gap-3">
+        <span class="text-xs text-slate-500">AI Study Assistant</span>
+        <button id="btnSettings" type="button" class="text-xs text-blue-600 hover:underline">Settings</button>
+      </div>
     </header>
 
+    <!-- Settings panel (hidden by default) -->
+    <section id="settingsPanel" class="hidden bg-white border border-slate-200 rounded-lg p-3 space-y-2">
+      <div class="text-xs text-slate-600">Provider: Google Gemini (auto-detected model)</div>
+      <label for="apiKeyInput" class="text-xs text-slate-600">Gemini API key</label>
+      <input id="apiKeyInput" type="password" class="w-full p-2 border border-slate-300 rounded" placeholder="Paste your key here (kept locally)" />
+      <div class="flex gap-2">
+        <button id="btnSaveKey" class="px-3 py-2 rounded-md text-sm font-medium bg-blue-600 text-white hover:bg-blue-700">Save key</button>
+        <button id="btnHideSettings" class="px-3 py-2 rounded-md text-sm font-medium bg-slate-200 text-slate-800 hover:bg-slate-300">Close</button>
+        <button id="btnClearKey" class="px-3 py-2 rounded-md text-sm font-medium bg-red-600 text-white hover:bg-red-700">Clear</button>
+      </div>
+      <p id="settingsStatus" class="text-xs text-slate-500"></p>
+    </section>
+
+    <!-- Input -->
     <section class="space-y-2">
       <div class="flex items-center justify-between">
         <label for="inputText" class="text-sm text-slate-600">Selected or paste text</label>
@@ -27,18 +45,70 @@
         placeholder="Select text on the page or paste here..."></textarea>
     </section>
 
-    <!-- In popup.html, replace the entire buttons section with this -->
-<section class="flex flex-nowrap items-center gap-2">
-  <button id="btnSummarize" class="px-3 py-2 rounded-md text-sm font-medium bg-blue-600 text-white hover:bg-blue-700">Summarize</button>
-  <button id="btnExplain" class="px-3 py-2 rounded-md text-sm font-medium bg-slate-200 text-slate-800 hover:bg-slate-300">Explain</button>
-  <button id="btnQuiz" class="px-3 py-2 rounded-md text-sm font-medium bg-amber-600 text-white hover:bg-amber-700">Quiz</button>
-  <button id="btnSave" class="px-3 py-2 rounded-md text-sm font-medium bg-emerald-600 text-white hover:bg-emerald-700">Save</button>
-  <button id="btnLoad" class="px-3 py-2 rounded-md text-sm font-medium bg-slate-800 text-white hover:bg-black mr-2">Load</button>
-</section>
+    <!-- Compact Modifiers (collapsible) -->
+    <section class="bg-white border border-slate-200 rounded-lg p-3">
+      <div class="flex items-center justify-between">
+        <div class="text-xs text-slate-600">Modifiers (optional)</div>
+        <button id="btnToggleMods" type="button" class="text-xs text-blue-600 hover:underline">Show</button>
+      </div>
 
-    <section id="status" class="text-xs text-slate-500">
-      Tip: open the popup after selecting text to auto‑prefill.
+      <div id="modifiersPanel" class="mt-2 hidden">
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="text-xs text-slate-600" for="modTone">Tone</label>
+            <select id="modTone" class="w-full p-2 border border-slate-300 rounded text-sm bg-white">
+              <option>Neutral</option>
+              <option>Friendly</option>
+              <option>Formal</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs text-slate-600" for="modDepth">Depth</label>
+            <select id="modDepth" class="w-full p-2 border border-slate-300 rounded text-sm bg-white">
+              <option>Standard</option>
+              <option>Brief</option>
+              <option>Deep</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs text-slate-600" for="modFocus">Focus</label>
+            <select id="modFocus" class="w-full p-2 border border-slate-300 rounded text-sm bg-white">
+              <option>Facts</option>
+              <option>Insights</option>
+              <option>Action items</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs text-slate-600" for="modAudience">Audience</label>
+            <select id="modAudience" class="w-full p-2 border border-slate-300 rounded text-sm bg-white">
+              <option>General</option>
+              <option>Child (10–12)</option>
+              <option>Student</option>
+              <option>Expert</option>
+            </select>
+          </div>
+          <div class="col-span-2">
+            <label class="text-xs text-slate-600" for="modFormat">Format</label>
+            <select id="modFormat" class="w-full p-2 border border-slate-300 rounded text-sm bg-white">
+              <option>Bullets</option>
+              <option>Numbered</option>
+              <option>Sections</option>
+            </select>
+          </div>
+        </div>
+      </div>
     </section>
+
+    <!-- Buttons -->
+    <section class="flex flex-nowrap items-center gap-2">
+      <button id="btnSummarize" class="px-3 py-2 rounded-md text-sm font-medium bg-blue-600 text-white hover:bg-blue-700">Summarize</button>
+      <button id="btnExplain" class="px-3 py-2 rounded-md text-sm font-medium bg-slate-200 text-slate-800 hover:bg-slate-300">Explain</button>
+      <button id="btnQuiz" class="px-3 py-2 rounded-md text-sm font-medium bg-amber-600 text-white hover:bg-amber-700">Quiz</button>
+      <button id="btnSave" class="px-3 py-2 rounded-md text-sm font-medium bg-emerald-600 text-white hover:bg-emerald-700">Save</button>
+      <button id="btnLoad" class="px-3 py-2 rounded-md text-sm font-medium bg-slate-800 text-white hover:bg-black mr-2">Load</button>
+    </section>
+
+    <section id="status" class="text-xs text-slate-500">Tip: open the popup after selecting text to auto‑prefill.</section>
 
     <section id="output" class="bg-white border border-slate-200 rounded-lg p-3 max-h-72 overflow-auto text-sm">
       <p class="text-slate-400">Output will appear here.</p>
